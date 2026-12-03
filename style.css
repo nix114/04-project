@@ -1,4 +1,11 @@
 /* ==========================================
+   UNIT 07: Box Model
+   ========================================== */
+* {
+    box-sizing: border-box;
+}
+
+/* ==========================================
    GLOBAL LAYOUT (Applies to all pages)
    ========================================== */
 body {
@@ -7,50 +14,114 @@ body {
     padding: 0;
 }
 
+/* UNIT 07: Width Control, Center Page Contents & Header Flexbox */
+header, nav, main, footer {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
 header {
-    background-color: #eaeaea;
+    background: linear-gradient(to right, #ffffff, #d9e4fc);
     padding: 1rem 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+header img {
+    max-width: 100px;
+    max-height: 100px;
+    width: auto;
+    height: auto;
 }
 
 header span {
     color: #6691ED;
     font-size: 1.6rem;
     font-weight: 700;
+    display: block;
 }
 
-nav {
-    background-color: #9266ED; 
+header p {
     margin: 0;
+    color: #333;
+}
+
+/* ==========================================
+   UNIT 07: In-line Media Queries & Gradient Nav
+   ========================================== */
+/* SMALL SCREENS (Phones: single column menu) */
+nav {
+    background: linear-gradient(to right, #6691ED, #9266ED);
 }
 
 nav ul {
     margin: 0;
     list-style-type: none;
-    padding: 0 10px;
+    padding: 0;
     display: flex;
+    flex-direction: column;
+}
+
+nav li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 nav a {
     padding: 0.83rem 1rem;
     display: block;
     text-decoration: none;
-    color: #333;
+    color: #ffffff;
     font-size: 1.1rem;
+    text-align: center;
 }
 
 nav li a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
     color: white;
 }
 
+/* Wayfinding active state across all screens */
 nav li.active a {
     background-color: #024873;
-    color: #9266ED;
+    color: #eaeaea;
+    font-weight: 700;
 }
 
+/* TABLET & DESKTOP SCREENS (Horizontal list of menu items) */
+@media only screen and (min-width: 600px) {
+    nav ul {
+        flex-direction: row;
+        padding: 0 10px;
+    }
+
+    nav li {
+        border-bottom: none;
+    }
+
+    nav a {
+        text-align: left;
+    }
+}
+
+/* ==========================================
+   MAIN CONTENT & HERO IMAGE
+   ========================================== */
 main {
     padding: 1.5rem;
-    max-width: 800px;
-    margin: 0 auto;
+}
+
+/* UNIT 07: Full-width scaling hero image */
+.hero {
+    width: 100%;
+    margin: 0 0 1.5rem 0;
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
 }
 
 main h1 {
@@ -137,9 +208,7 @@ main figure {
 
 main.gallery-page {
     background-color: #024873;
-    max-width: 100%;
     padding: 2rem;
-    box-sizing: border-box;
 }
 
 .gallery {
@@ -156,6 +225,13 @@ main.gallery-page {
     padding: 10px;
     border-radius: 6px;
     max-width: 300px;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* UNIT 07: Hover drop shadow on gallery images */
+.gallery figure:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+    transform: translateY(-2px);
 }
 
 .gallery figure img {
@@ -179,7 +255,6 @@ main.gallery-page {
     margin-top: 1.5rem;
 }
 
-/* CHECKLIST: Field sets and legends are styled */
 .myForm fieldset {
     border: 2px solid #6691ED;
     border-radius: 8px;
@@ -195,8 +270,6 @@ main.gallery-page {
     text-transform: capitalize;
 }
 
-/* CHECKLIST: Everything is left aligned (straight line eye tracking) */
-/* DESIGN PROXIMITY: Instructions visually grouped with input */
 .myForm label {
     display: block;
     text-align: left;
@@ -206,8 +279,6 @@ main.gallery-page {
     font-weight: bold;
 }
 
-/* CHECKLIST: Background and text color for typing spaces */
-/* CHECKLIST: Inputs have round corners, borders, and match each other (Consistency) */
 .myForm input[type="text"],
 .myForm input[type="tel"],
 .myForm select,
@@ -217,25 +288,22 @@ main.gallery-page {
     max-width: 450px;
     padding: 0.6rem;
     margin-top: 0.4rem;
-    background-color: #ffffff;  /* Background input workspace color */
-    color: #222222;             /* Text color for typed user data */
-    border: 1px solid #6691ED;  /* Matching consistent borders */
-    border-radius: 6px;         /* Consistent rounded corners */
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #6691ED;
+    border-radius: 6px;
     font-family: inherit;
-    box-sizing: border-box;
 }
 
-/* Focus styles for text areas */
 .myForm input[type="text"]:focus,
 .myForm input[type="tel"]:focus,
 .myForm select:focus,
 .myForm textarea:focus {
     border-color: #9266ED;
     outline: none;
-    background-color: #f7f5ff; /* Shifts text area background slightly on active type */
+    background-color: #f7f5ff;
 }
 
-/* Structural placement overrides for inline radio buttons and checkboxes */
 .myForm .radio-group,
 .myForm .checkbox-group {
     text-align: left;
@@ -267,15 +335,14 @@ main.gallery-page {
     resize: vertical;
 }
 
-/* CHECKLIST: Submission Button styled with border, round corners, padding, and background color from palette */
 .myForm input[type="submit"] {
     display: block;
     text-align: center;
-    background-color: #024873;  /* Background color from color scheme */
+    background-color: #024873;
     color: #ffffff;
-    border: 2px solid #6691ED;  /* Custom explicit border */
-    border-radius: 6px;         /* Clean rounded corners */
-    padding: 0.8rem 2rem;       /* Dedicated element padding */
+    border: 2px solid #6691ED;
+    border-radius: 6px;
+    padding: 0.8rem 2rem;
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
@@ -284,7 +351,7 @@ main.gallery-page {
 }
 
 .myForm input[type="submit"]:hover {
-    background-color: #b40412;  /* Interactive hover fallback styling color */
+    background-color: #b40412;
     border-color: #b40412;
 }
 
